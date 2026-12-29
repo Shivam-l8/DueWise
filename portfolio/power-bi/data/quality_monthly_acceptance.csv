@@ -1,0 +1,37 @@
+Month,Account,Raw Rows,Accepted Rows,Acceptance Pct,MoM Change pp
+2026-01,Credit card,50,46,92.0,
+2026-01,Everyday checking,44,38,86.36,
+2026-01,Savings,20,14,70.0,
+2026-02,Credit card,56,49,87.5,-4.5
+2026-02,Everyday checking,47,41,87.23,0.87
+2026-02,Savings,18,16,88.89,18.89
+2026-03,Credit card,55,52,94.55,7.05
+2026-03,Everyday checking,50,45,90.0,2.77
+2026-03,Savings,23,18,78.26,-10.63
+2026-04,Credit card,39,36,92.31,-2.24
+2026-04,Everyday checking,52,48,92.31,2.31
+2026-04,Savings,17,12,70.59,-7.67
+2026-05,Credit card,45,39,86.67,-5.64
+2026-05,Everyday checking,55,49,89.09,-3.22
+2026-05,Savings,19,14,73.68,3.09
+2026-06,Credit card,48,42,87.5,0.83
+2026-06,Everyday checking,58,54,93.1,4.01
+2026-06,Savings,20,16,80.0,6.32
+2026-07,Credit card,47,45,95.74,8.24
+2026-07,Everyday checking,45,38,84.44,-8.66
+2026-07,Savings,22,18,81.82,1.82
+2026-08,Credit card,53,48,90.57,-5.17
+2026-08,Everyday checking,44,41,93.18,8.74
+2026-08,Savings,16,12,75.0,-6.82
+2026-09,Credit card,56,51,91.07,0.5
+2026-09,Everyday checking,47,44,93.62,0.44
+2026-09,Savings,21,14,66.67,-8.33
+2026-10,Credit card,59,54,91.53,0.46
+2026-10,Everyday checking,53,47,88.68,-4.94
+2026-10,Savings,19,16,84.21,17.54
+2026-11,Credit card,42,38,90.48,-1.05
+2026-11,Everyday checking,56,50,89.29,0.61
+2026-11,Savings,21,18,85.71,1.5
+2026-12,Credit card,45,41,91.11,0.63
+2026-12,Everyday checking,55,53,96.36,7.07
+2026-12,Savings,18,12,66.67,-19.04

@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/Shivam-l8/DueWise",
+  "tree_sha": "4c8d73cfae88ed0e68474554775d365362cd0d58",
+  "transaction_rows": 51,
+  "purchase_rows": 50,
+  "gross_spend_cents": 179138,
+  "recurring_spend_cents": 93588,
+  "forecast_opening_cents": 64000,
+  "baseline_minimum_cents": 64000,
+  "seven_day_minimum_cents": -17699,
+  "seven_day_days_below_zero": 5,
+  "ending_balance_cents": 282602,
+  "report_pages": 5,
+  "report_visuals": 65,
+  "measures": 70,
+  "relationships": 10,
+  "holdout_source": "DueWise_Final_Report.pdf Table 2; aggregate counts only, no source rows in public repo",
+  "model_tables": 15,
+  "quality_lab": {
+    "seed": 20261228,
+    "batches": 36,
+    "accounts": 3,
+    "raw_rows": 1435,
+    "accepted_rows": 1269,
+    "duplicate_rows": 94,
+    "rejected_rows": 72,
+    "acceptance_rate": 0.884321,
+    "synthetic_only": true
+  }
+}

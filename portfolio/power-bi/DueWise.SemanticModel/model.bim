@@ -1,0 +1,1565 @@
+{
+  "name": "DueWise",
+  "compatibilityLevel": 1604,
+  "model": {
+    "culture": "en-CA",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "tables": [
+      {
+        "name": "Calendar",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "mmm d, yyyy",
+            "isKey": true
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "Month Sort"
+          },
+          {
+            "name": "Month Sort",
+            "dataType": "int64",
+            "sourceColumn": "Month Sort",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Month Number",
+            "dataType": "int64",
+            "sourceColumn": "Month Number",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Calendar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    StartDate = #date(2026, 4, 1),",
+                "    EndDate = #date(2026, 9, 30),",
+                "    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1,0,0,0)),",
+                "    Source = Table.FromList(Dates, Splitter.SplitByNothing(), {\"Date\"}),",
+                "    Typed = Table.TransformColumnTypes(Source,{{\"Date\", type date}}),",
+                "    Month = Table.AddColumn(Typed,\"Month\",each Date.ToText([Date],\"MMM yyyy\",\"en-CA\"),type text),",
+                "    MonthSort = Table.AddColumn(Month,\"Month Sort\",each Date.Year([Date])*100+Date.Month([Date]),Int64.Type),",
+                "    MonthNumber = Table.AddColumn(MonthSort,\"Month Number\",each Date.Month([Date]),Int64.Type)",
+                "in",
+                "    MonthNumber"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "Category",
+        "columns": [
+          {
+            "name": "Category Key",
+            "dataType": "int64",
+            "sourceColumn": "Category Key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Category",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Category Key\" = Int64.Type, #\"Category\" = text], {\n        {1, \"Dining\"},\n        {2, \"Groceries\"},\n        {3, \"Health\"},\n        {4, \"Housing\"},\n        {5, \"Shopping\"},\n        {6, \"Subscriptions\"},\n        {7, \"Transport\"},\n        {8, \"Uncategorized\"},\n        {9, \"Utilities\"}\n    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Merchant",
+        "columns": [
+          {
+            "name": "Merchant Key",
+            "dataType": "int64",
+            "sourceColumn": "Merchant Key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "Merchant",
+            "dataType": "string",
+            "sourceColumn": "Merchant",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Merchant",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Merchant Key\" = Int64.Type, #\"Merchant\" = text], {\n        {1, \"Book Store Order 4\"},\n        {2, \"Book Store Order 5\"},\n        {3, \"Book Store Order 6\"},\n        {4, \"Book Store Order 7\"},\n        {5, \"Book Store Order 8\"},\n        {6, \"Book Store Order 9\"},\n        {7, \"Coffee Shop Visit 4\"},\n        {8, \"Coffee Shop Visit 5\"},\n        {9, \"Coffee Shop Visit 6\"},\n        {10, \"Coffee Shop Visit 7\"},\n        {11, \"Coffee Shop Visit 8\"},\n        {12, \"Coffee Shop Visit 9\"},\n        {13, \"Groceries Market\"},\n        {14, \"Groceries Market Branch 4\"},\n        {15, \"Groceries Market Branch 5\"},\n        {16, \"Groceries Market Branch 6\"},\n        {17, \"Groceries Market Branch 7\"},\n        {18, \"Groceries Market Branch 8\"},\n        {19, \"Groceries Market Branch 9\"},\n        {20, \"Internet\"},\n        {21, \"Music Subscription\"},\n        {22, \"Pharmacy\"},\n        {23, \"Phone Plan\"},\n        {24, \"Store Refund\"},\n        {25, \"Streaming Service\"},\n        {26, \"Transit Ticket 4\"},\n        {27, \"Transit Ticket 5\"},\n        {28, \"Transit Ticket 6\"},\n        {29, \"Transit Ticket 7\"},\n        {30, \"Transit Ticket 8\"},\n        {31, \"Transit Ticket 9\"}\n    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Transactions",
+        "columns": [
+          {
+            "name": "Transaction ID",
+            "dataType": "int64",
+            "sourceColumn": "Transaction ID",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "mmm d, yyyy"
+          },
+          {
+            "name": "Description",
+            "dataType": "string",
+            "sourceColumn": "Description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Amount cents",
+            "dataType": "int64",
+            "sourceColumn": "Amount cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Kind",
+            "dataType": "string",
+            "sourceColumn": "Kind",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Merchant Key",
+            "dataType": "int64",
+            "sourceColumn": "Merchant Key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Category Key",
+            "dataType": "int64",
+            "sourceColumn": "Category Key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Detected recurring",
+            "dataType": "string",
+            "sourceColumn": "Detected recurring",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Transactions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = #table(type table [#\"Date\" = text, #\"Description\" = text, #\"Amount\" = text], {\n        {\"2026-04-03\", \"Groceries Market Branch 4\", \"-61.48\"},\n        {\"2026-04-05\", \"Internet Payment\", \"-79.00\"},\n        {\"2026-04-09\", \"Coffee Shop Visit 4\", \"-6.68\"},\n        {\"2026-04-12\", \"Music Subscription\", \"-11.99\"},\n        {\"2026-04-14\", \"Book Store Order 4\", \"-26.52\"},\n        {\"2026-04-18\", \"Phone Plan\", \"-48.00\"},\n        {\"2026-04-22\", \"Streaming Service\", \"-16.99\"},\n        {\"2026-04-26\", \"Transit Ticket 4\", \"-28.80\"},\n        {\"2026-05-03\", \"Groceries Market Branch 5\", \"-63.85\"},\n        {\"2026-05-05\", \"Internet Payment\", \"-79.00\"},\n        {\"2026-05-09\", \"Coffee Shop Visit 5\", \"-6.85\"},\n        {\"2026-05-12\", \"Music Subscription\", \"-11.99\"},\n        {\"2026-05-14\", \"Book Store Order 5\", \"-27.65\"},\n        {\"2026-05-16\", \"Store Refund\", \"23.50\"},\n        {\"2026-05-18\", \"Phone Plan\", \"-48.00\"},\n        {\"2026-05-22\", \"Streaming Service\", \"-16.99\"},\n        {\"2026-05-26\", \"Transit Ticket 5\", \"-29.25\"},\n        {\"2026-06-03\", \"Groceries Market Branch 6\", \"-66.22\"},\n        {\"2026-06-05\", \"Internet Payment\", \"-79.00\"},\n        {\"2026-06-09\", \"Coffee Shop Visit 6\", \"-7.02\"},\n        {\"2026-06-12\", \"Music Subscription\", \"-11.99\"},\n        {\"2026-06-14\", \"Book Store Order 6\", \"-28.78\"},\n        {\"2026-06-18\", \"Phone Plan\", \"-48.00\"},\n        {\"2026-06-22\", \"Streaming Service\", \"-16.99\"},\n        {\"2026-06-26\", \"Transit Ticket 6\", \"-29.70\"},\n        {\"2026-07-03\", \"Groceries Market Branch 7\", \"-68.59\"},\n        {\"2026-07-05\", \"Internet Payment\", \"-79.00\"},\n        {\"2026-07-09\", \"Coffee Shop Visit 7\", \"-7.19\"},\n        {\"2026-07-12\", \"Music Subscription\", \"-11.99\"},\n        {\"2026-07-14\", \"Book Store Order 7\", \"-29.91\"},\n        {\"2026-07-18\", \"Phone Plan\", \"-48.00\"},\n        {\"2026-07-22\", \"Streaming Service\", \"-16.99\"},\n        {\"2026-07-26\", \"Transit Ticket 7\", \"-30.15\"},\n        {\"2026-08-03\", \"Groceries Market Branch 8\", \"-70.96\"},\n        {\"2026-08-05\", \"Internet Payment\", \"-79.00\"},\n        {\"2026-08-09\", \"Coffee Shop Visit 8\", \"-7.36\"},\n        {\"2026-08-12\", \"Music Subscription\", \"-11.99\"},\n        {\"2026-08-14\", \"Book Store Order 8\", \"-31.04\"},\n        {\"2026-08-18\", \"Phone Plan\", \"-48.00\"},\n        {\"2026-08-22\", \"Streaming Service\", \"-16.99\"},\n        {\"2026-08-26\", \"Transit Ticket 8\", \"-30.60\"},\n        {\"2026-08-27\", \"Pharmacy\", \"-19.65\"},\n        {\"2026-09-03\", \"Groceries Market Branch 9\", \"-73.33\"},\n        {\"2026-09-05\", \"Internet Payment\", \"-79.00\"},\n        {\"2026-09-09\", \"Coffee Shop Visit 9\", \"-7.53\"},\n        {\"2026-09-12\", \"Music Subscription\", \"-11.99\"},\n        {\"2026-09-14\", \"Book Store Order 9\", \"-32.17\"},\n        {\"2026-09-18\", \"Phone Plan\", \"-48.00\"},\n        {\"2026-09-22\", \"Streaming Service\", \"-16.99\"},\n        {\"2026-09-26\", \"Transit Ticket 9\", \"-31.05\"},\n        {\"2026-09-28\", \"Groceries Market\", \"-33.17\"}\n    }),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Date\", type date}, {\"Amount\", Currency.Type}}, \"en-CA\"),",
+                "    Cleaned = Table.TransformColumns(Typed,{{\"Description\", each Text.Trim(Text.Clean(_)),type text}}),",
+                "    Unique = Table.Distinct(Cleaned,{\"Date\",\"Description\",\"Amount\"}),",
+                "    Indexed = Table.AddIndexColumn(Unique,\"Transaction ID\",1,1,Int64.Type),",
+                "    AmountCents = Table.AddColumn(Indexed,\"Amount cents\",each Int64.From(Number.Round([Amount]*100,0)),Int64.Type),",
+                "    Classify = Table.AddColumn(AmountCents, \"Kind\", each let d=Text.Lower([Description]) in if Text.Contains(d,\"credit card payment\") or Text.Contains(d,\"card repayment\") then \"Card Payment\" else if Text.Contains(d,\"transfer\") then \"Transfer\" else if Text.Contains(d,\"refund\") or Text.Contains(d,\"reversal\") then \"Refund\" else if [Amount] < 0 then \"Purchase\" else if [Amount] > 0 then \"Income\" else \"Other\",type text),",
+                "    Lookup = #table(type table [#\"Description\" = text, #\"Merchant Key\" = Int64.Type, #\"Category Key\" = Int64.Type, #\"Detected recurring\" = text], {\n        {\"Book Store Order 4\", 1, 5, \"No\"},\n        {\"Book Store Order 5\", 2, 5, \"No\"},\n        {\"Book Store Order 6\", 3, 5, \"No\"},\n        {\"Book Store Order 7\", 4, 5, \"No\"},\n        {\"Book Store Order 8\", 5, 5, \"No\"},\n        {\"Book Store Order 9\", 6, 5, \"No\"},\n        {\"Coffee Shop Visit 4\", 7, 1, \"No\"},\n        {\"Coffee Shop Visit 5\", 8, 1, \"No\"},\n        {\"Coffee Shop Visit 6\", 9, 1, \"No\"},\n        {\"Coffee Shop Visit 7\", 10, 1, \"No\"},\n        {\"Coffee Shop Visit 8\", 11, 1, \"No\"},\n        {\"Coffee Shop Visit 9\", 12, 1, \"No\"},\n        {\"Groceries Market\", 13, 2, \"No\"},\n        {\"Groceries Market Branch 4\", 14, 2, \"No\"},\n        {\"Groceries Market Branch 5\", 15, 2, \"No\"},\n        {\"Groceries Market Branch 6\", 16, 2, \"No\"},\n        {\"Groceries Market Branch 7\", 17, 2, \"No\"},\n        {\"Groceries Market Branch 8\", 18, 2, \"No\"},\n        {\"Groceries Market Branch 9\", 19, 2, \"No\"},\n        {\"Internet Payment\", 20, 9, \"Yes\"},\n        {\"Music Subscription\", 21, 6, \"Yes\"},\n        {\"Pharmacy\", 22, 3, \"No\"},\n        {\"Phone Plan\", 23, 9, \"Yes\"},\n        {\"Store Refund\", 24, 8, \"No\"},\n        {\"Streaming Service\", 25, 6, \"Yes\"},\n        {\"Transit Ticket 4\", 26, 7, \"No\"},\n        {\"Transit Ticket 5\", 27, 7, \"No\"},\n        {\"Transit Ticket 6\", 28, 7, \"No\"},\n        {\"Transit Ticket 7\", 29, 7, \"No\"},\n        {\"Transit Ticket 8\", 30, 7, \"No\"},\n        {\"Transit Ticket 9\", 31, 7, \"No\"}\n    }),",
+                "    Joined = Table.NestedJoin(Classify,{\"Description\"},Lookup,{\"Description\"},\"Mapping\",JoinKind.LeftOuter),",
+                "    Expanded = Table.ExpandTableColumn(Joined,\"Mapping\",{\"Merchant Key\",\"Category Key\",\"Detected recurring\"}),",
+                "    Final = Table.RemoveColumns(Expanded,{\"Amount\"})",
+                "in",
+                "    Final"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Gross Spend",
+            "expression": "DIVIDE(-CALCULATE(SUM(Transactions[Amount cents]), Transactions[Kind] = \"Purchase\"), 100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Spending",
+            "description": "Purchase debits only, excluding transfers, repayments, income and refunds."
+          },
+          {
+            "name": "Purchase Count",
+            "expression": "CALCULATE(COUNTROWS(Transactions), Transactions[Kind] = \"Purchase\")",
+            "formatString": "#,0",
+            "displayFolder": "Spending"
+          },
+          {
+            "name": "Transaction Count",
+            "expression": "COUNTROWS(Transactions)",
+            "formatString": "#,0",
+            "displayFolder": "Spending"
+          },
+          {
+            "name": "Refunds",
+            "expression": "DIVIDE(CALCULATE(SUM(Transactions[Amount cents]), Transactions[Kind] = \"Refund\"), 100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Spending"
+          },
+          {
+            "name": "Recurring Spend",
+            "expression": "CALCULATE([Gross Spend], Transactions[Detected recurring] = \"Yes\")",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Spending"
+          },
+          {
+            "name": "Recurring Spend Share",
+            "expression": "DIVIDE([Recurring Spend], [Gross Spend])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Spending"
+          },
+          {
+            "name": "Average Purchase",
+            "expression": "DIVIDE([Gross Spend], [Purchase Count])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Spending"
+          },
+          {
+            "name": "Category Share",
+            "expression": "DIVIDE([Gross Spend], CALCULATE([Gross Spend], REMOVEFILTERS(Category)))",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Spending"
+          },
+          {
+            "name": "Latest Month Spend",
+            "expression": "VAR LastDay = MAX('Calendar'[Date]) RETURN CALCULATE([Gross Spend], FILTER(ALL('Calendar'), 'Calendar'[Date] >= EOMONTH(LastDay,-1)+1 && 'Calendar'[Date] <= EOMONTH(LastDay,0)))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Time Intelligence"
+          },
+          {
+            "name": "Prior Month Spend",
+            "expression": "VAR LastDay = MAX('Calendar'[Date]) RETURN CALCULATE([Gross Spend], FILTER(ALL('Calendar'), 'Calendar'[Date] >= EOMONTH(LastDay,-2)+1 && 'Calendar'[Date] <= EOMONTH(LastDay,-1)))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Time Intelligence"
+          },
+          {
+            "name": "Latest MoM Change",
+            "expression": "DIVIDE([Latest Month Spend]-[Prior Month Spend],[Prior Month Spend])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Time Intelligence",
+            "description": "Latest visible calendar month versus prior calendar month, respecting the other filters."
+          },
+          {
+            "name": "Monthly Spend",
+            "expression": "[Gross Spend]",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Time Intelligence"
+          },
+          {
+            "name": "Rolling 3M Avg",
+            "expression": "VAR EndDate = MAX('Calendar'[Date]) VAR Window = FILTER(ALL('Calendar'), 'Calendar'[Date] >= EOMONTH(EndDate,-3)+1 && 'Calendar'[Date] <= EOMONTH(EndDate,0)) RETURN AVERAGEX(SUMMARIZE(Window, 'Calendar'[Month Sort]), VAR MonthKey = 'Calendar'[Month Sort] RETURN CALCULATE([Gross Spend], REMOVEFILTERS('Calendar'), 'Calendar'[Month Sort] = MonthKey))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Time Intelligence"
+          },
+          {
+            "name": "Signed Amount",
+            "expression": "DIVIDE(SUM(Transactions[Amount cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Spending"
+          }
+        ]
+      },
+      {
+        "name": "Recurring",
+        "columns": [
+          {
+            "name": "Merchant Key",
+            "dataType": "int64",
+            "sourceColumn": "Merchant Key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Category Key",
+            "dataType": "int64",
+            "sourceColumn": "Category Key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Candidate",
+            "dataType": "string",
+            "sourceColumn": "Candidate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Frequency",
+            "dataType": "string",
+            "sourceColumn": "Frequency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Review status",
+            "dataType": "string",
+            "sourceColumn": "Review status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Estimated cents",
+            "dataType": "int64",
+            "sourceColumn": "Estimated cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Evidence count",
+            "dataType": "int64",
+            "sourceColumn": "Evidence count",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Min gap days",
+            "dataType": "int64",
+            "sourceColumn": "Min gap days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Max gap days",
+            "dataType": "int64",
+            "sourceColumn": "Max gap days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Min amount cents",
+            "dataType": "int64",
+            "sourceColumn": "Min amount cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Max amount cents",
+            "dataType": "int64",
+            "sourceColumn": "Max amount cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Last seen",
+            "dataType": "dateTime",
+            "sourceColumn": "Last seen",
+            "summarizeBy": "none",
+            "formatString": "mmm d, yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Recurring",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Merchant Key\" = Int64.Type, #\"Category Key\" = Int64.Type, #\"Candidate\" = text, #\"Frequency\" = text, #\"Review status\" = text, #\"Estimated cents\" = Int64.Type, #\"Evidence count\" = Int64.Type, #\"Min gap days\" = Int64.Type, #\"Max gap days\" = Int64.Type, #\"Min amount cents\" = Int64.Type, #\"Max amount cents\" = Int64.Type, #\"Last seen\" = date], {\n        {20, 9, \"Internet\", \"Monthly\", \"Confirmed\", 7900, 6, 30, 31, 7900, 7900, #date(2026,9,5)},\n        {21, 6, \"Music Subscription\", \"Monthly\", \"Confirmed\", 1199, 6, 30, 31, 1199, 1199, #date(2026,9,12)},\n        {23, 9, \"Phone Plan\", \"Monthly\", \"Review\", 4800, 6, 30, 31, 4800, 4800, #date(2026,9,18)},\n        {25, 6, \"Streaming Service\", \"Monthly\", \"Review\", 1699, 6, 30, 31, 1699, 1699, #date(2026,9,22)}\n    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Detected Patterns",
+            "expression": "COUNTROWS(Recurring)",
+            "formatString": "#,0",
+            "displayFolder": "Patterns"
+          },
+          {
+            "name": "Candidate Monthly Estimate",
+            "expression": "DIVIDE(SUM(Recurring[Estimated cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Patterns",
+            "description": "Estimate from source detector; all four demo candidates are monthly."
+          },
+          {
+            "name": "Candidates Pending Review",
+            "expression": "CALCULATE(COUNTROWS(Recurring),Recurring[Review status]=\"Review\")",
+            "formatString": "#,0",
+            "displayFolder": "Patterns"
+          },
+          {
+            "name": "Evidence Transactions",
+            "expression": "SUM(Recurring[Evidence count])",
+            "formatString": "#,0",
+            "displayFolder": "Patterns"
+          },
+          {
+            "name": "Estimated Cost",
+            "expression": "DIVIDE(SUM(Recurring[Estimated cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Patterns"
+          },
+          {
+            "name": "Min Observed Payment",
+            "expression": "DIVIDE(MIN(Recurring[Min amount cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Patterns"
+          },
+          {
+            "name": "Max Observed Payment",
+            "expression": "DIVIDE(MAX(Recurring[Max amount cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Patterns"
+          },
+          {
+            "name": "Typical Gap (days)",
+            "expression": "AVERAGEX(Recurring,DIVIDE(Recurring[Min gap days]+Recurring[Max gap days],2))",
+            "formatString": "0.0",
+            "displayFolder": "Patterns"
+          }
+        ]
+      },
+      {
+        "name": "Bills",
+        "columns": [
+          {
+            "name": "Bill",
+            "dataType": "string",
+            "sourceColumn": "Bill",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Monthly cents",
+            "dataType": "int64",
+            "sourceColumn": "Monthly cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Next due",
+            "dataType": "dateTime",
+            "sourceColumn": "Next due",
+            "summarizeBy": "none",
+            "formatString": "mmm d, yyyy"
+          },
+          {
+            "name": "Payment mode",
+            "dataType": "string",
+            "sourceColumn": "Payment mode",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Bills",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Bill\" = text, #\"Category\" = text, #\"Monthly cents\" = Int64.Type, #\"Next due\" = date, #\"Payment mode\" = text], {\n        {\"Internet\", \"Utilities\", 7900, #date(2027,1,5), \"Autopay\"},\n        {\"Music Subscription\", \"Subscriptions\", 1199, #date(2026,12,12), \"Autopay\"},\n        {\"Rent\", \"Housing\", 68000, #date(2026,12,9), \"Manual\"},\n        {\"Cloud storage\", \"Subscriptions\", 899, #date(2026,12,21), \"Manual\"}\n    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Confirmed Monthly Commitments",
+            "expression": "DIVIDE(SUM(Bills[Monthly cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Commitments"
+          },
+          {
+            "name": "Confirmed Bills",
+            "expression": "COUNTROWS(Bills)",
+            "formatString": "#,0",
+            "displayFolder": "Commitments"
+          },
+          {
+            "name": "Monthly Commitment",
+            "expression": "DIVIDE(SUM(Bills[Monthly cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Commitments"
+          }
+        ]
+      },
+      {
+        "name": "Plan Events",
+        "columns": [
+          {
+            "name": "Scheduled date",
+            "dataType": "dateTime",
+            "sourceColumn": "Scheduled date",
+            "summarizeBy": "none",
+            "formatString": "mmm d, yyyy"
+          },
+          {
+            "name": "Event",
+            "dataType": "string",
+            "sourceColumn": "Event",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Amount cents",
+            "dataType": "int64",
+            "sourceColumn": "Amount cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Movement type",
+            "dataType": "string",
+            "sourceColumn": "Movement type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Delay eligible",
+            "dataType": "string",
+            "sourceColumn": "Delay eligible",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Plan Events",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Scheduled date\" = date, #\"Event\" = text, #\"Amount cents\" = Int64.Type, #\"Movement type\" = text, #\"Delay eligible\" = text], {\n        {#date(2026,12,7), \"Paycheque 1\", 155000, \"Income\", \"Yes\"},\n        {#date(2026,12,9), \"Rent\", -68000, \"Confirmed bill\", \"No\"},\n        {#date(2026,12,12), \"Music Subscription\", -1199, \"Confirmed bill\", \"No\"},\n        {#date(2026,12,13), \"Groceries\", -12500, \"Planned expense\", \"No\"},\n        {#date(2026,12,21), \"Cloud storage\", -899, \"Confirmed bill\", \"No\"},\n        {#date(2026,12,21), \"Paycheque 2\", 155000, \"Income\", \"No\"},\n        {#date(2026,12,26), \"Transport\", -8800, \"Planned expense\", \"No\"}\n    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Planned Amount",
+            "expression": "DIVIDE(SUM('Plan Events'[Amount cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Opening Balance",
+            "expression": "640",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "First Paycheque Delay",
+            "expression": "SELECTEDVALUE('Delay Days'[Delay days], 7)",
+            "formatString": "0\" days\"",
+            "displayFolder": "Cash Flow",
+            "description": "Disconnected what-if parameter; default 7 days."
+          },
+          {
+            "name": "Baseline Balance",
+            "expression": "VAR AsOf = MAX('Forecast Dates'[Date]) RETURN [Opening Balance]+DIVIDE(SUMX(FILTER(ALL('Plan Events'),'Plan Events'[Scheduled date]<=AsOf),'Plan Events'[Amount cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Scenario Balance",
+            "expression": "VAR AsOf = MAX('Forecast Dates'[Date]) VAR Delay = [First Paycheque Delay] RETURN [Opening Balance]+DIVIDE(SUMX(FILTER(ALL('Plan Events'),'Plan Events'[Scheduled date]+IF('Plan Events'[Delay eligible]=\"Yes\",Delay,0)<=AsOf),'Plan Events'[Amount cents]),100)",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Zero Line",
+            "expression": "0",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Scenario Minimum",
+            "expression": "MIN([Opening Balance], MINX(ALL('Forecast Dates'), CALCULATE([Scenario Balance])))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Baseline Minimum",
+            "expression": "MIN([Opening Balance], MINX(ALL('Forecast Dates'), CALCULATE([Baseline Balance])))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Scenario Ending Balance",
+            "expression": "CALCULATE([Scenario Balance], FILTER(ALL('Forecast Dates'), 'Forecast Dates'[Date]=MAXX(ALL('Forecast Dates'),'Forecast Dates'[Date])))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Baseline Ending Balance",
+            "expression": "CALCULATE([Baseline Balance], FILTER(ALL('Forecast Dates'), 'Forecast Dates'[Date]=MAXX(ALL('Forecast Dates'),'Forecast Dates'[Date])))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Days Below Zero",
+            "expression": "COALESCE(COUNTROWS(FILTER(ALL('Forecast Dates'),CALCULATE([Scenario Balance])<0)),0)",
+            "formatString": "#,0",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Shortfall Amount",
+            "expression": "MAX(0,-[Scenario Minimum])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "First Shortfall Date",
+            "expression": "VAR FirstDate=MINX(FILTER(ALL('Forecast Dates'), CALCULATE([Scenario Balance])<0),'Forecast Dates'[Date]) RETURN IF(ISBLANK(FirstDate),\"None\",FORMAT(FirstDate,\"mmm d\"))",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Scenario Variance",
+            "expression": "[Scenario Balance]-[Baseline Balance]",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          },
+          {
+            "name": "Additional Funds Needed",
+            "expression": "[Shortfall Amount]",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "Cash Flow"
+          }
+        ]
+      },
+      {
+        "name": "Forecast Dates",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "formatString": "mmm d, yyyy",
+            "isKey": true
+          },
+          {
+            "name": "Day",
+            "dataType": "string",
+            "sourceColumn": "Day",
+            "summarizeBy": "none",
+            "sortByColumn": "Date"
+          },
+          {
+            "name": "Day index",
+            "dataType": "int64",
+            "sourceColumn": "Day index",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Forecast Dates",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Date\" = date, #\"Day\" = text, #\"Day index\" = Int64.Type], {\n        {#date(2026,12,5), \"Dec 05\", 1},\n        {#date(2026,12,6), \"Dec 06\", 2},\n        {#date(2026,12,7), \"Dec 07\", 3},\n        {#date(2026,12,8), \"Dec 08\", 4},\n        {#date(2026,12,9), \"Dec 09\", 5},\n        {#date(2026,12,10), \"Dec 10\", 6},\n        {#date(2026,12,11), \"Dec 11\", 7},\n        {#date(2026,12,12), \"Dec 12\", 8},\n        {#date(2026,12,13), \"Dec 13\", 9},\n        {#date(2026,12,14), \"Dec 14\", 10},\n        {#date(2026,12,15), \"Dec 15\", 11},\n        {#date(2026,12,16), \"Dec 16\", 12},\n        {#date(2026,12,17), \"Dec 17\", 13},\n        {#date(2026,12,18), \"Dec 18\", 14},\n        {#date(2026,12,19), \"Dec 19\", 15},\n        {#date(2026,12,20), \"Dec 20\", 16},\n        {#date(2026,12,21), \"Dec 21\", 17},\n        {#date(2026,12,22), \"Dec 22\", 18},\n        {#date(2026,12,23), \"Dec 23\", 19},\n        {#date(2026,12,24), \"Dec 24\", 20},\n        {#date(2026,12,25), \"Dec 25\", 21},\n        {#date(2026,12,26), \"Dec 26\", 22},\n        {#date(2026,12,27), \"Dec 27\", 23},\n        {#date(2026,12,28), \"Dec 28\", 24},\n        {#date(2026,12,29), \"Dec 29\", 25},\n        {#date(2026,12,30), \"Dec 30\", 26},\n        {#date(2026,12,31), \"Dec 31\", 27},\n        {#date(2027,1,1), \"Jan 01\", 28},\n        {#date(2027,1,2), \"Jan 02\", 29},\n        {#date(2027,1,3), \"Jan 03\", 30}\n    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Delay Days",
+        "columns": [
+          {
+            "name": "Delay days",
+            "dataType": "int64",
+            "sourceColumn": "Delay days",
+            "summarizeBy": "none",
+            "formatString": "0\" days\""
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Delay Days",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Delay days\" = Int64.Type], {\n        {0},\n        {1},\n        {2},\n        {3},\n        {4},\n        {5},\n        {6},\n        {7},\n        {8},\n        {9},\n        {10},\n        {11},\n        {12},\n        {13},\n        {14}\n    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Dataset",
+        "columns": [
+          {
+            "name": "Dataset Key",
+            "dataType": "int64",
+            "sourceColumn": "Dataset Key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "isKey": true
+          },
+          {
+            "name": "Dataset",
+            "dataType": "string",
+            "sourceColumn": "Dataset",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Raw rows",
+            "dataType": "int64",
+            "sourceColumn": "Raw rows",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unique rows",
+            "dataType": "int64",
+            "sourceColumn": "Unique rows",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Known series",
+            "dataType": "int64",
+            "sourceColumn": "Known series",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dataset",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Dataset Key\" = Int64.Type, #\"Dataset\" = text, #\"Raw rows\" = Int64.Type, #\"Unique rows\" = Int64.Type, #\"Known series\" = Int64.Type], {\n        {1, \"Development (40 rows)\", 40, 39, 6},\n        {2, \"Holdout (17 rows)\", 17, 16, 3}\n    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Evaluation Rows",
+            "expression": "SUM(Dataset[Raw rows])",
+            "formatString": "#,0",
+            "displayFolder": "Data Quality"
+          },
+          {
+            "name": "Unique Evaluation Rows",
+            "expression": "SUM(Dataset[Unique rows])",
+            "formatString": "#,0",
+            "displayFolder": "Data Quality"
+          },
+          {
+            "name": "Duplicates in Test Data",
+            "expression": "[Evaluation Rows]-[Unique Evaluation Rows]",
+            "formatString": "#,0",
+            "displayFolder": "Data Quality"
+          },
+          {
+            "name": "Labelled Recurring Series",
+            "expression": "SUM(Dataset[Known series])",
+            "formatString": "#,0",
+            "displayFolder": "Data Quality"
+          }
+        ]
+      },
+      {
+        "name": "Evaluation",
+        "columns": [
+          {
+            "name": "Dataset Key",
+            "dataType": "int64",
+            "sourceColumn": "Dataset Key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Method",
+            "dataType": "string",
+            "sourceColumn": "Method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "True positives",
+            "dataType": "int64",
+            "sourceColumn": "True positives",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "False positives",
+            "dataType": "int64",
+            "sourceColumn": "False positives",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "False negatives",
+            "dataType": "int64",
+            "sourceColumn": "False negatives",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Evaluation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Dataset Key\" = Int64.Type, #\"Method\" = text, #\"True positives\" = Int64.Type, #\"False positives\" = Int64.Type, #\"False negatives\" = Int64.Type], {\n        {1, \"Exact match\", 2, 2, 4},\n        {1, \"DueWise\", 5, 1, 1},\n        {2, \"Exact match\", 1, 2, 2},\n        {2, \"DueWise\", 2, 1, 1}\n    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Correct Suggestions",
+            "expression": "SUM(Evaluation[True positives])",
+            "formatString": "#,0",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "False Suggestions",
+            "expression": "SUM(Evaluation[False positives])",
+            "formatString": "#,0",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "Missed Series",
+            "expression": "SUM(Evaluation[False negatives])",
+            "formatString": "#,0",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "Precision",
+            "expression": "DIVIDE([Correct Suggestions],[Correct Suggestions]+[False Suggestions])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "Recall",
+            "expression": "DIVIDE([Correct Suggestions],[Correct Suggestions]+[Missed Series])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "F1 Score",
+            "expression": "DIVIDE(2*[Precision]*[Recall],[Precision]+[Recall])",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "DueWise Precision",
+            "expression": "CALCULATE([Precision],Evaluation[Method]=\"DueWise\")",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "DueWise Recall",
+            "expression": "CALCULATE([Recall],Evaluation[Method]=\"DueWise\")",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "Exact Match Recall",
+            "expression": "CALCULATE([Recall],Evaluation[Method]=\"Exact match\")",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "Recall Lift (pp)",
+            "expression": "100*([DueWise Recall]-[Exact Match Recall])",
+            "formatString": "+0.0\" pp\";-0.0\" pp\";0.0\" pp\"",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "DueWise F1",
+            "expression": "CALCULATE([F1 Score],Evaluation[Method]=\"DueWise\")",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "DueWise False Suggestions",
+            "expression": "CALCULATE([False Suggestions],Evaluation[Method]=\"DueWise\")",
+            "formatString": "#,0",
+            "displayFolder": "Detector Evaluation"
+          },
+          {
+            "name": "Automated Tests Passed",
+            "expression": "15",
+            "formatString": "#,0",
+            "displayFolder": "Validation",
+            "description": "Reported capstone automated tests; not rerun here."
+          }
+        ]
+      },
+      {
+        "name": "Quality Month",
+        "columns": [
+          {
+            "name": "Month Key",
+            "dataType": "string",
+            "sourceColumn": "Month Key",
+            "summarizeBy": "none",
+            "isKey": true,
+            "isHidden": true
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "sortByColumn": "Month Index"
+          },
+          {
+            "name": "Month Index",
+            "dataType": "int64",
+            "sourceColumn": "Month Index",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Quality Month",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Month Key\" = text, #\"Month\" = text, #\"Month Index\" = Int64.Type], {",
+                "        {\"2026-01\", \"Jan 2026\", 202601},",
+                "        {\"2026-02\", \"Feb 2026\", 202602},",
+                "        {\"2026-03\", \"Mar 2026\", 202603},",
+                "        {\"2026-04\", \"Apr 2026\", 202604},",
+                "        {\"2026-05\", \"May 2026\", 202605},",
+                "        {\"2026-06\", \"Jun 2026\", 202606},",
+                "        {\"2026-07\", \"Jul 2026\", 202607},",
+                "        {\"2026-08\", \"Aug 2026\", 202608},",
+                "        {\"2026-09\", \"Sep 2026\", 202609},",
+                "        {\"2026-10\", \"Oct 2026\", 202610},",
+                "        {\"2026-11\", \"Nov 2026\", 202611},",
+                "        {\"2026-12\", \"Dec 2026\", 202612}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Quality Account",
+        "columns": [
+          {
+            "name": "Account",
+            "dataType": "string",
+            "sourceColumn": "Account",
+            "summarizeBy": "none",
+            "isKey": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Quality Account",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Account\" = text], {",
+                "        {\"Credit card\"},",
+                "        {\"Everyday checking\"},",
+                "        {\"Savings\"}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Quality Batch",
+        "columns": [
+          {
+            "name": "Month Key",
+            "dataType": "string",
+            "sourceColumn": "Month Key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Account",
+            "dataType": "string",
+            "sourceColumn": "Account",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Raw Rows",
+            "dataType": "int64",
+            "sourceColumn": "Raw Rows",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Accepted Rows",
+            "dataType": "int64",
+            "sourceColumn": "Accepted Rows",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Duplicate Candidate Rows",
+            "dataType": "int64",
+            "sourceColumn": "Duplicate Candidates",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Rejected Rows",
+            "dataType": "int64",
+            "sourceColumn": "Rejected Rows",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Accepted Purchase Cents",
+            "dataType": "int64",
+            "sourceColumn": "Accepted Purchase Cents",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Quality Batch",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Month Key\" = text, #\"Account\" = text, #\"Raw Rows\" = Int64.Type, #\"Accepted Rows\" = Int64.Type, #\"Duplicate Candidates\" = Int64.Type, #\"Rejected Rows\" = Int64.Type, #\"Accepted Purchase Cents\" = Int64.Type], {",
+                "        {\"2026-01\", \"Credit card\", 50, 46, 3, 1, 240352},",
+                "        {\"2026-01\", \"Everyday checking\", 44, 38, 3, 3, 238807},",
+                "        {\"2026-01\", \"Savings\", 20, 14, 4, 2, 0},",
+                "        {\"2026-02\", \"Credit card\", 56, 49, 4, 3, 301356},",
+                "        {\"2026-02\", \"Everyday checking\", 47, 41, 4, 2, 261167},",
+                "        {\"2026-02\", \"Savings\", 18, 16, 1, 1, 0},",
+                "        {\"2026-03\", \"Credit card\", 55, 52, 1, 2, 372565},",
+                "        {\"2026-03\", \"Everyday checking\", 50, 45, 4, 1, 329404},",
+                "        {\"2026-03\", \"Savings\", 23, 18, 2, 3, 0},",
+                "        {\"2026-04\", \"Credit card\", 39, 36, 2, 1, 280623},",
+                "        {\"2026-04\", \"Everyday checking\", 52, 48, 1, 3, 236554},",
+                "        {\"2026-04\", \"Savings\", 17, 12, 3, 2, 0},",
+                "        {\"2026-05\", \"Credit card\", 45, 39, 3, 3, 201340},",
+                "        {\"2026-05\", \"Everyday checking\", 55, 49, 4, 2, 263155},",
+                "        {\"2026-05\", \"Savings\", 19, 14, 4, 1, 0},",
+                "        {\"2026-06\", \"Credit card\", 48, 42, 4, 2, 254877},",
+                "        {\"2026-06\", \"Everyday checking\", 58, 54, 3, 1, 289209},",
+                "        {\"2026-06\", \"Savings\", 20, 16, 1, 3, 0},",
+                "        {\"2026-07\", \"Credit card\", 47, 45, 1, 1, 310402},",
+                "        {\"2026-07\", \"Everyday checking\", 45, 38, 4, 3, 298666},",
+                "        {\"2026-07\", \"Savings\", 22, 18, 2, 2, 0},",
+                "        {\"2026-08\", \"Credit card\", 53, 48, 2, 3, 333448},",
+                "        {\"2026-08\", \"Everyday checking\", 44, 41, 1, 2, 217711},",
+                "        {\"2026-08\", \"Savings\", 16, 12, 3, 1, 0},",
+                "        {\"2026-09\", \"Credit card\", 56, 51, 3, 2, 307678},",
+                "        {\"2026-09\", \"Everyday checking\", 47, 44, 2, 1, 279690},",
+                "        {\"2026-09\", \"Savings\", 21, 14, 4, 3, 0},",
+                "        {\"2026-10\", \"Credit card\", 59, 54, 4, 1, 290119},",
+                "        {\"2026-10\", \"Everyday checking\", 53, 47, 3, 3, 258478},",
+                "        {\"2026-10\", \"Savings\", 19, 16, 1, 2, 0},",
+                "        {\"2026-11\", \"Credit card\", 42, 38, 1, 3, 222641},",
+                "        {\"2026-11\", \"Everyday checking\", 56, 50, 4, 2, 381632},",
+                "        {\"2026-11\", \"Savings\", 21, 18, 2, 1, 0},",
+                "        {\"2026-12\", \"Credit card\", 45, 41, 2, 2, 269362},",
+                "        {\"2026-12\", \"Everyday checking\", 55, 53, 1, 1, 373485},",
+                "        {\"2026-12\", \"Savings\", 18, 12, 3, 3, 0}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Import Rows",
+            "expression": "SUM('Quality Batch'[Raw Rows])",
+            "formatString": "#,0",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Accepted Imports",
+            "expression": "SUM('Quality Batch'[Accepted Rows])",
+            "formatString": "#,0",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Duplicate Candidates",
+            "expression": "SUM('Quality Batch'[Duplicate Candidate Rows])",
+            "formatString": "#,0",
+            "displayFolder": "Import Quality",
+            "description": "Same account/date/cleaned-description/amount candidates; ambiguous repeats need review."
+          },
+          {
+            "name": "Rejected Imports",
+            "expression": "SUM('Quality Batch'[Rejected Rows])",
+            "formatString": "#,0",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Import Acceptance Rate",
+            "expression": "DIVIDE([Accepted Imports],[Import Rows])",
+            "formatString": "0.0%",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Duplicate Candidate Rate",
+            "expression": "DIVIDE([Duplicate Candidates],[Import Rows])",
+            "formatString": "0.0%",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Import Rejection Rate",
+            "expression": "DIVIDE([Rejected Imports],[Import Rows])",
+            "formatString": "0.0%",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Quality Accepted Purchase Volume",
+            "expression": "DIVIDE(SUM('Quality Batch'[Accepted Purchase Cents]),100)",
+            "formatString": "\"$\"#,0.00",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Import Batches",
+            "expression": "COUNTROWS('Quality Batch')",
+            "formatString": "#,0",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Import Reconciliation Gap",
+            "expression": "[Import Rows]-[Accepted Imports]-[Duplicate Candidates]-[Rejected Imports]",
+            "formatString": "#,0",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Previous Month Acceptance",
+            "expression": "VAR Period = MAX('Quality Month'[Month Index]) VAR Prior = IF(MOD(Period,100)=1,Period-89,Period-1) RETURN CALCULATE([Import Acceptance Rate],FILTER(ALL('Quality Month'),'Quality Month'[Month Index]=Prior))",
+            "formatString": "0.0%",
+            "displayFolder": "Import Quality"
+          },
+          {
+            "name": "Acceptance MoM (pp)",
+            "expression": "VAR Previous = [Previous Month Acceptance] RETURN IF(NOT ISBLANK(Previous),100*([Import Acceptance Rate]-Previous))",
+            "formatString": "+0.0\" pp\";-0.0\" pp\";0.0\" pp\"",
+            "displayFolder": "Import Quality"
+          }
+        ]
+      },
+      {
+        "name": "Quality Exceptions",
+        "columns": [
+          {
+            "name": "Month Key",
+            "dataType": "string",
+            "sourceColumn": "Month Key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Account",
+            "dataType": "string",
+            "sourceColumn": "Account",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Exception Reason",
+            "dataType": "string",
+            "sourceColumn": "Exception Reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Exception Rows",
+            "dataType": "int64",
+            "sourceColumn": "Exception Rows",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Quality Exceptions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [#\"Month Key\" = text, #\"Account\" = text, #\"Exception Reason\" = text, #\"Exception Rows\" = Int64.Type], {",
+                "        {\"2026-01\", \"Credit card\", \"Duplicate key\", 3},",
+                "        {\"2026-01\", \"Credit card\", \"Invalid amount\", 1},",
+                "        {\"2026-01\", \"Everyday checking\", \"Duplicate key\", 3},",
+                "        {\"2026-01\", \"Everyday checking\", \"Empty description\", 1},",
+                "        {\"2026-01\", \"Everyday checking\", \"Invalid amount\", 1},",
+                "        {\"2026-01\", \"Everyday checking\", \"Unsupported currency\", 1},",
+                "        {\"2026-01\", \"Savings\", \"Duplicate key\", 4},",
+                "        {\"2026-01\", \"Savings\", \"Unmapped account\", 1},",
+                "        {\"2026-01\", \"Savings\", \"Unsupported currency\", 1},",
+                "        {\"2026-02\", \"Credit card\", \"Duplicate key\", 4},",
+                "        {\"2026-02\", \"Credit card\", \"Invalid date\", 1},",
+                "        {\"2026-02\", \"Credit card\", \"Unmapped account\", 1},",
+                "        {\"2026-02\", \"Credit card\", \"Unsupported currency\", 1},",
+                "        {\"2026-02\", \"Everyday checking\", \"Duplicate key\", 4},",
+                "        {\"2026-02\", \"Everyday checking\", \"Invalid amount\", 1},",
+                "        {\"2026-02\", \"Everyday checking\", \"Unsupported currency\", 1},",
+                "        {\"2026-02\", \"Savings\", \"Duplicate key\", 1},",
+                "        {\"2026-02\", \"Savings\", \"Unmapped account\", 1},",
+                "        {\"2026-03\", \"Credit card\", \"Duplicate key\", 1},",
+                "        {\"2026-03\", \"Credit card\", \"Invalid date\", 1},",
+                "        {\"2026-03\", \"Credit card\", \"Unmapped account\", 1},",
+                "        {\"2026-03\", \"Everyday checking\", \"Duplicate key\", 4},",
+                "        {\"2026-03\", \"Everyday checking\", \"Unsupported currency\", 1},",
+                "        {\"2026-03\", \"Savings\", \"Duplicate key\", 2},",
+                "        {\"2026-03\", \"Savings\", \"Empty description\", 1},",
+                "        {\"2026-03\", \"Savings\", \"Invalid amount\", 1},",
+                "        {\"2026-03\", \"Savings\", \"Invalid date\", 1},",
+                "        {\"2026-04\", \"Credit card\", \"Duplicate key\", 2},",
+                "        {\"2026-04\", \"Credit card\", \"Invalid date\", 1},",
+                "        {\"2026-04\", \"Everyday checking\", \"Duplicate key\", 1},",
+                "        {\"2026-04\", \"Everyday checking\", \"Empty description\", 1},",
+                "        {\"2026-04\", \"Everyday checking\", \"Invalid date\", 1},",
+                "        {\"2026-04\", \"Everyday checking\", \"Unmapped account\", 1},",
+                "        {\"2026-04\", \"Savings\", \"Duplicate key\", 3},",
+                "        {\"2026-04\", \"Savings\", \"Empty description\", 1},",
+                "        {\"2026-04\", \"Savings\", \"Invalid amount\", 1},",
+                "        {\"2026-05\", \"Credit card\", \"Duplicate key\", 3},",
+                "        {\"2026-05\", \"Credit card\", \"Empty description\", 1},",
+                "        {\"2026-05\", \"Credit card\", \"Invalid amount\", 1},",
+                "        {\"2026-05\", \"Credit card\", \"Unsupported currency\", 1},",
+                "        {\"2026-05\", \"Everyday checking\", \"Duplicate key\", 4},",
+                "        {\"2026-05\", \"Everyday checking\", \"Empty description\", 1},",
+                "        {\"2026-05\", \"Everyday checking\", \"Invalid date\", 1},",
+                "        {\"2026-05\", \"Savings\", \"Duplicate key\", 4},",
+                "        {\"2026-05\", \"Savings\", \"Invalid amount\", 1},",
+                "        {\"2026-06\", \"Credit card\", \"Duplicate key\", 4},",
+                "        {\"2026-06\", \"Credit card\", \"Invalid amount\", 1},",
+                "        {\"2026-06\", \"Credit card\", \"Unsupported currency\", 1},",
+                "        {\"2026-06\", \"Everyday checking\", \"Duplicate key\", 3},",
+                "        {\"2026-06\", \"Everyday checking\", \"Empty description\", 1},",
+                "        {\"2026-06\", \"Savings\", \"Duplicate key\", 1},",
+                "        {\"2026-06\", \"Savings\", \"Invalid date\", 1},",
+                "        {\"2026-06\", \"Savings\", \"Unmapped account\", 1},",
+                "        {\"2026-06\", \"Savings\", \"Unsupported currency\", 1},",
+                "        {\"2026-07\", \"Credit card\", \"Duplicate key\", 1},",
+                "        {\"2026-07\", \"Credit card\", \"Unsupported currency\", 1},",
+                "        {\"2026-07\", \"Everyday checking\", \"Duplicate key\", 4},",
+                "        {\"2026-07\", \"Everyday checking\", \"Invalid amount\", 1},",
+                "        {\"2026-07\", \"Everyday checking\", \"Unmapped account\", 1},",
+                "        {\"2026-07\", \"Everyday checking\", \"Unsupported currency\", 1},",
+                "        {\"2026-07\", \"Savings\", \"Duplicate key\", 2},",
+                "        {\"2026-07\", \"Savings\", \"Invalid date\", 1},",
+                "        {\"2026-07\", \"Savings\", \"Unmapped account\", 1},",
+                "        {\"2026-08\", \"Credit card\", \"Duplicate key\", 2},",
+                "        {\"2026-08\", \"Credit card\", \"Empty description\", 1},",
+                "        {\"2026-08\", \"Credit card\", \"Invalid date\", 1},",
+                "        {\"2026-08\", \"Credit card\", \"Unmapped account\", 1},",
+                "        {\"2026-08\", \"Everyday checking\", \"Duplicate key\", 1},",
+                "        {\"2026-08\", \"Everyday checking\", \"Unmapped account\", 1},",
+                "        {\"2026-08\", \"Everyday checking\", \"Unsupported currency\", 1},",
+                "        {\"2026-08\", \"Savings\", \"Duplicate key\", 3},",
+                "        {\"2026-08\", \"Savings\", \"Invalid date\", 1},",
+                "        {\"2026-09\", \"Credit card\", \"Duplicate key\", 3},",
+                "        {\"2026-09\", \"Credit card\", \"Empty description\", 1},",
+                "        {\"2026-09\", \"Credit card\", \"Invalid date\", 1},",
+                "        {\"2026-09\", \"Everyday checking\", \"Duplicate key\", 2},",
+                "        {\"2026-09\", \"Everyday checking\", \"Unmapped account\", 1},",
+                "        {\"2026-09\", \"Savings\", \"Duplicate key\", 4},",
+                "        {\"2026-09\", \"Savings\", \"Empty description\", 1},",
+                "        {\"2026-09\", \"Savings\", \"Invalid amount\", 1},",
+                "        {\"2026-09\", \"Savings\", \"Unsupported currency\", 1},",
+                "        {\"2026-10\", \"Credit card\", \"Duplicate key\", 4},",
+                "        {\"2026-10\", \"Credit card\", \"Empty description\", 1},",
+                "        {\"2026-10\", \"Everyday checking\", \"Duplicate key\", 3},",
+                "        {\"2026-10\", \"Everyday checking\", \"Empty description\", 1},",
+                "        {\"2026-10\", \"Everyday checking\", \"Invalid amount\", 1},",
+                "        {\"2026-10\", \"Everyday checking\", \"Invalid date\", 1},",
+                "        {\"2026-10\", \"Savings\", \"Duplicate key\", 1},",
+                "        {\"2026-10\", \"Savings\", \"Invalid amount\", 1},",
+                "        {\"2026-10\", \"Savings\", \"Unsupported currency\", 1},",
+                "        {\"2026-11\", \"Credit card\", \"Duplicate key\", 1},",
+                "        {\"2026-11\", \"Credit card\", \"Invalid amount\", 1},",
+                "        {\"2026-11\", \"Credit card\", \"Unmapped account\", 1},",
+                "        {\"2026-11\", \"Credit card\", \"Unsupported currency\", 1},",
+                "        {\"2026-11\", \"Everyday checking\", \"Duplicate key\", 4},",
+                "        {\"2026-11\", \"Everyday checking\", \"Empty description\", 1},",
+                "        {\"2026-11\", \"Everyday checking\", \"Invalid amount\", 1},",
+                "        {\"2026-11\", \"Savings\", \"Duplicate key\", 2},",
+                "        {\"2026-11\", \"Savings\", \"Unsupported currency\", 1},",
+                "        {\"2026-12\", \"Credit card\", \"Duplicate key\", 2},",
+                "        {\"2026-12\", \"Credit card\", \"Unmapped account\", 1},",
+                "        {\"2026-12\", \"Credit card\", \"Unsupported currency\", 1},",
+                "        {\"2026-12\", \"Everyday checking\", \"Duplicate key\", 1},",
+                "        {\"2026-12\", \"Everyday checking\", \"Invalid amount\", 1},",
+                "        {\"2026-12\", \"Savings\", \"Duplicate key\", 3},",
+                "        {\"2026-12\", \"Savings\", \"Empty description\", 1},",
+                "        {\"2026-12\", \"Savings\", \"Invalid date\", 1},",
+                "        {\"2026-12\", \"Savings\", \"Unmapped account\", 1}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Exception Count",
+            "expression": "SUM('Quality Exceptions'[Exception Rows])",
+            "formatString": "#,0",
+            "displayFolder": "Import Quality"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "9211710d71851005ee84d0bf",
+        "fromTable": "Transactions",
+        "fromColumn": "Date",
+        "toTable": "Calendar",
+        "toColumn": "Date",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "0f808b47e06daae5f6311bfa",
+        "fromTable": "Transactions",
+        "fromColumn": "Category Key",
+        "toTable": "Category",
+        "toColumn": "Category Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "7baa1664e545981fc6211dbe",
+        "fromTable": "Transactions",
+        "fromColumn": "Merchant Key",
+        "toTable": "Merchant",
+        "toColumn": "Merchant Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "d2c65c46c894027cb9a0be69",
+        "fromTable": "Recurring",
+        "fromColumn": "Category Key",
+        "toTable": "Category",
+        "toColumn": "Category Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "732afe6f29640cdedf1d168f",
+        "fromTable": "Recurring",
+        "fromColumn": "Merchant Key",
+        "toTable": "Merchant",
+        "toColumn": "Merchant Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "1dbe0d6534140650d2fe1084",
+        "fromTable": "Evaluation",
+        "fromColumn": "Dataset Key",
+        "toTable": "Dataset",
+        "toColumn": "Dataset Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "2cfca76fb0e4b6f38cdb42b3",
+        "fromTable": "Quality Batch",
+        "fromColumn": "Month Key",
+        "toTable": "Quality Month",
+        "toColumn": "Month Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "b7ec1f74060a916a2b6d2023",
+        "fromTable": "Quality Batch",
+        "fromColumn": "Account",
+        "toTable": "Quality Account",
+        "toColumn": "Account",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "f13de79e3de4ee7e5b579d63",
+        "fromTable": "Quality Exceptions",
+        "fromColumn": "Month Key",
+        "toTable": "Quality Month",
+        "toColumn": "Month Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "6b83c4e7c7e9075e3dfc8ee8",
+        "fromTable": "Quality Exceptions",
+        "fromColumn": "Account",
+        "toTable": "Quality Account",
+        "toColumn": "Account",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Calendar\", \"Category\", \"Merchant\", \"Transactions\", \"Recurring\", \"Bills\", \"Plan Events\", \"Forecast Dates\", \"Delay Days\", \"Dataset\", \"Evaluation\", \"Quality Month\", \"Quality Account\", \"Quality Batch\", \"Quality Exceptions\"]"
+      },
+      {
+        "name": "PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

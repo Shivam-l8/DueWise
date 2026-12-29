@@ -1,0 +1,11 @@
+{
+  "seed": 20261228,
+  "batches": 36,
+  "accounts": 3,
+  "raw_rows": 1435,
+  "accepted_rows": 1269,
+  "duplicate_rows": 94,
+  "rejected_rows": 72,
+  "acceptance_rate": 0.884321,
+  "synthetic_only": true
+}

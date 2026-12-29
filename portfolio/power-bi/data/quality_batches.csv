@@ -1,0 +1,37 @@
+Month,Account,Raw Rows,Accepted Rows,Duplicate Candidates,Rejected Rows,Accepted Purchase Cents
+2026-01,Credit card,50,46,3,1,240352
+2026-01,Everyday checking,44,38,3,3,238807
+2026-01,Savings,20,14,4,2,0
+2026-02,Credit card,56,49,4,3,301356
+2026-02,Everyday checking,47,41,4,2,261167
+2026-02,Savings,18,16,1,1,0
+2026-03,Credit card,55,52,1,2,372565
+2026-03,Everyday checking,50,45,4,1,329404
+2026-03,Savings,23,18,2,3,0
+2026-04,Credit card,39,36,2,1,280623
+2026-04,Everyday checking,52,48,1,3,236554
+2026-04,Savings,17,12,3,2,0
+2026-05,Credit card,45,39,3,3,201340
+2026-05,Everyday checking,55,49,4,2,263155
+2026-05,Savings,19,14,4,1,0
+2026-06,Credit card,48,42,4,2,254877
+2026-06,Everyday checking,58,54,3,1,289209
+2026-06,Savings,20,16,1,3,0
+2026-07,Credit card,47,45,1,1,310402
+2026-07,Everyday checking,45,38,4,3,298666
+2026-07,Savings,22,18,2,2,0
+2026-08,Credit card,53,48,2,3,333448
+2026-08,Everyday checking,44,41,1,2,217711
+2026-08,Savings,16,12,3,1,0
+2026-09,Credit card,56,51,3,2,307678
+2026-09,Everyday checking,47,44,2,1,279690
+2026-09,Savings,21,14,4,3,0
+2026-10,Credit card,59,54,4,1,290119
+2026-10,Everyday checking,53,47,3,3,258478
+2026-10,Savings,19,16,1,2,0
+2026-11,Credit card,42,38,1,3,222641
+2026-11,Everyday checking,56,50,4,2,381632
+2026-11,Savings,21,18,2,1,0
+2026-12,Credit card,45,41,2,2,269362
+2026-12,Everyday checking,55,53,1,1,373485
+2026-12,Savings,18,12,3,3,0

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880" role="img" aria-label="DueWise portfolio case study, fictional spending, forecast, and SQL quality lab">
+<rect x="0" y="0" width="1440" height="880" rx="0" fill="#F0F3EE"/>
+<rect x="0" y="0" width="1440" height="154" rx="0" fill="#10382E"/>
+<rect x="30" y="28" width="54" height="54" rx="13" fill="#BCE2D0"/>
+<text x="57" y="65" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#10382E" text-anchor="middle">dw</text>
+<text x="98" y="60" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF" text-anchor="start">DueWise</text>
+<text x="99" y="88" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#BCE2D0" text-anchor="start">FINANCE INTELLIGENCE</text>
+<text x="30" y="131" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#D7ECE2" text-anchor="start">Power BI  •  DAX  •  Power Query  •  SQL  •  Python</text>
+<text x="1408" y="53" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="end">SHIVAM SANGWAN</text>
+<text x="1408" y="80" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#BCE2D0" text-anchor="end">Computer Science · Acadia University</text>
+<rect x="30" y="178" width="330" height="122" rx="13" fill="#FFFFFF" stroke="#DCE6DD"/>
+<rect x="30" y="178" width="330" height="6" rx="3" fill="#087F72"/>
+<text x="48" y="215" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#6B8075" text-anchor="start">Gross purchase spend</text>
+<text x="48" y="259" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#10382E" text-anchor="start">$1,791.38</text>
+<text x="48" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#6B8075" text-anchor="start">51 fictional history records</text>
+<rect x="380" y="178" width="330" height="122" rx="13" fill="#FFFFFF" stroke="#DCE6DD"/>
+<rect x="380" y="178" width="330" height="6" rx="3" fill="#087F72"/>
+<text x="398" y="215" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#6B8075" text-anchor="start">Recurring share</text>
+<text x="398" y="259" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#10382E" text-anchor="start">52.2%</text>
+<text x="398" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#6B8075" text-anchor="start">4 detected payment patterns</text>
+<rect x="730" y="178" width="330" height="122" rx="13" fill="#FFFFFF" stroke="#DCE6DD"/>
+<rect x="730" y="178" width="330" height="6" rx="3" fill="#C24E44"/>
+<text x="748" y="215" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#6B8075" text-anchor="start">7-day cash shortfall</text>
+<text x="748" y="259" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#C24E44" text-anchor="start">−$176.99</text>
+<text x="748" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#6B8075" text-anchor="start">5 days below zero</text>
+<rect x="1080" y="178" width="330" height="122" rx="13" fill="#FFFFFF" stroke="#DCE6DD"/>
+<rect x="1080" y="178" width="330" height="6" rx="3" fill="#087F72"/>
+<text x="1098" y="215" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#6B8075" text-anchor="start">DueWise recall</text>
+<text x="1098" y="259" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#10382E" text-anchor="start">77.8%</text>
+<text x="1098" y="283" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#6B8075" text-anchor="start">+44.4 pp vs exact matching</text>
+<rect x="30" y="321" width="510" height="358" rx="13" fill="#FFFFFF" stroke="#DCE6DD"/>
+<text x="50" y="351" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#10382E" text-anchor="start">Spending trend</text>
+<text x="50" y="379" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#6B8075" text-anchor="start">Actual DueWise fictional sample · Apr–Sep 2026</text>
+<line x1="86" y1="615.0" x2="506" y2="615.0" stroke="#DCE6DD" stroke-width="1" />
+<text x="77" y="619.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="end">$0</text>
+<line x1="86" y1="565.0" x2="506" y2="565.0" stroke="#DCE6DD" stroke-width="1" />
+<text x="77" y="569.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="end">$100</text>
+<line x1="86" y1="515.0" x2="506" y2="515.0" stroke="#DCE6DD" stroke-width="1" />
+<text x="77" y="519.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="end">$200</text>
+<line x1="86" y1="465.0" x2="506" y2="465.0" stroke="#DCE6DD" stroke-width="1" />
+<text x="77" y="469.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="end">$300</text>
+<line x1="86" y1="415.0" x2="506" y2="415.0" stroke="#DCE6DD" stroke-width="1" />
+<text x="77" y="419.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="end">$400</text>
+<rect x="100.0" y="475.27" width="42" height="139.73" rx="5" fill="#99C6B3"/>
+<text x="121.0" y="467.27" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#10382E" text-anchor="middle">$279</text>
+<text x="121.0" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="middle">Apr</text>
+<rect x="170.0" y="473.21000000000004" width="42" height="141.79" rx="5" fill="#99C6B3"/>
+<text x="191.0" y="465.21000000000004" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#10382E" text-anchor="middle">$284</text>
+<text x="191.0" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="middle">May</text>
+<rect x="240.0" y="471.15" width="42" height="143.85" rx="5" fill="#99C6B3"/>
+<text x="261.0" y="463.15" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#10382E" text-anchor="middle">$288</text>
+<text x="261.0" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="middle">Jun</text>
+<rect x="310.0" y="469.09000000000003" width="42" height="145.91" rx="5" fill="#99C6B3"/>
+<text x="331.0" y="461.09000000000003" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#10382E" text-anchor="middle">$292</text>
+<text x="331.0" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="middle">Jul</text>
+<rect x="380.0" y="457.20500000000004" width="42" height="157.795" rx="5" fill="#99C6B3"/>
+<text x="401.0" y="449.20500000000004" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#10382E" text-anchor="middle">$316</text>
+<text x="401.0" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="middle">Aug</text>
+<rect x="450.0" y="448.385" width="42" height="166.615" rx="5" fill="#087F72"/>
+<text x="471.0" y="440.385" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#10382E" text-anchor="middle">$333</text>
+<text x="471.0" y="637" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="middle">Sep</text>
+<text x="50" y="661" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="start">Compare category and merchant detail with month filters.</text>
+<rect x="560" y="321" width="850" height="358" rx="13" fill="#FFFFFF" stroke="#DCE6DD"/>
+<text x="581" y="351" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#10382E" text-anchor="start">Cash-flow scenario comparison</text>
+<text x="581" y="379" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#6B8075" text-anchor="start">Same ending balance. Different liquidity risk.</text>
+<circle cx="1115" cy="351" r="5" fill="#087F72"/>
+<text x="1128" y="355" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="start">On time</text>
+<circle cx="1238" cy="351" r="5" fill="#C24E44"/>
+<text x="1251" y="355" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="start">7-day delay</text>
+<rect x="628" y="585.3333333333334" width="750" height="22.66666666666663" rx="0" fill="#FBEDE8"/>
+<line x1="628" y1="585.3333333333334" x2="1378" y2="585.3333333333334" stroke="#8CA99A" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="617" y="589.3333333333334" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="end">$0</text>
+<line x1="628" y1="528.6666666666666" x2="1378" y2="528.6666666666666" stroke="#DCE6DD" stroke-width="1" />
+<text x="617" y="532.6666666666666" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="end">$1,000</text>
+<line x1="628" y1="472.0" x2="1378" y2="472.0" stroke="#DCE6DD" stroke-width="1" />
+<text x="617" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="end">$2,000</text>
+<line x1="628" y1="415.33333333333337" x2="1378" y2="415.33333333333337" stroke="#DCE6DD" stroke-width="1" />
+<text x="617" y="419.33333333333337" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="end">$3,000</text>
+<text x="628.0" y="631" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="middle">12/05</text>
+<text x="757.3103448275863" y="631" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="middle">12/10</text>
+<text x="886.6206896551724" y="631" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="middle">12/15</text>
+<text x="1015.9310344827586" y="631" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="middle">12/20</text>
+<text x="1145.2413793103449" y="631" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="middle">12/25</text>
+<text x="1274.5517241379312" y="631" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="middle">12/30</text>
+<text x="1378.0" y="631" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#6B8075" text-anchor="middle">01/03</text>
+<path d="M628.00,549.07 L653.86,549.07 L679.72,461.23 L705.59,461.23 L731.45,499.77 L757.31,499.77 L783.17,499.77 L809.03,500.45 L834.90,507.53 L860.76,507.53 L886.62,507.53 L912.48,507.53 L938.34,507.53 L964.21,507.53 L990.07,507.53 L1015.93,507.53 L1041.79,420.21 L1067.66,420.21 L1093.52,420.21 L1119.38,420.21 L1145.24,420.21 L1171.10,425.19 L1196.97,425.19 L1222.83,425.19 L1248.69,425.19 L1274.55,425.19 L1300.41,425.19 L1326.28,425.19 L1352.14,425.19 L1378.00,425.19" stroke="#087F72" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M628.00,549.07 L653.86,549.07 L679.72,549.07 L705.59,549.07 L731.45,587.60 L757.31,587.60 L783.17,587.60 L809.03,588.28 L834.90,595.36 L860.76,507.53 L886.62,507.53 L912.48,507.53 L938.34,507.53 L964.21,507.53 L990.07,507.53 L1015.93,507.53 L1041.79,420.21 L1067.66,420.21 L1093.52,420.21 L1119.38,420.21 L1145.24,420.21 L1171.10,425.19 L1196.97,425.19 L1222.83,425.19 L1248.69,425.19 L1274.55,425.19 L1300.41,425.19 L1326.28,425.19 L1352.14,425.19 L1378.00,425.19" stroke="#C24E44" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="7 5"/>
+<circle cx="834.8965517241379" cy="595.3627666666666" r="5" fill="#C24E44"/>
+<text x="843.8965517241379" y="585.3627666666666" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#C24E44" text-anchor="start">−$176.99</text>
+<text x="581" y="661" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="start">Both scenarios finish at $2,826.02; timing creates the shortfall.</text>
+<rect x="30" y="701" width="1380" height="146" rx="13" fill="#FFFFFF" stroke="#DCE6DD"/>
+<text x="50" y="735" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#10382E" text-anchor="start">Import quality lab</text>
+<text x="50" y="760" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#6B8075" text-anchor="start">Separate reproducible synthetic dataset · 36 batches</text>
+<text x="50" y="810" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#10382E" text-anchor="start">1,435</text>
+<text x="177" y="809" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#6B8075" text-anchor="start">rows received</text>
+<rect x="382" y="755" width="857.7909407665505" height="22" rx="0" fill="#087F72"/>
+<rect x="1239.7909407665506" y="755" width="63.540069686411144" height="22" rx="0" fill="#C98533"/>
+<rect x="1303.331010452962" y="755" width="48.66898954703833" height="22" rx="0" fill="#C24E44"/>
+<circle cx="388" cy="804" r="5" fill="#087F72"/>
+<text x="400" y="809" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#10382E" text-anchor="start">1,269 accepted</text>
+<circle cx="776" cy="804" r="5" fill="#C98533"/>
+<text x="788" y="809" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#10382E" text-anchor="start">94 duplicate candidates</text>
+<circle cx="1118" cy="804" r="5" fill="#C24E44"/>
+<text x="1130" y="809" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#10382E" text-anchor="start">72 rejected</text>
+<text x="1352" y="735" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#087F72" text-anchor="end">88.4% acceptance</text>
+<text x="30" y="867" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#6B8075" text-anchor="start">Portfolio overview · all figures are fictional demo or explicitly synthetic test data · not a Power BI screenshot</text>
+</svg>

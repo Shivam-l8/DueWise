@@ -1,0 +1,5 @@
+Merchant Key,Category Key,Candidate,Frequency,Review status,Estimated cents,Evidence count,Min gap days,Max gap days,Min amount cents,Max amount cents,Last seen
+20,9,Internet,Monthly,Confirmed,7900,6,30,31,7900,7900,2026-09-05
+21,6,Music Subscription,Monthly,Confirmed,1199,6,30,31,1199,1199,2026-09-12
+23,9,Phone Plan,Monthly,Review,4800,6,30,31,4800,4800,2026-09-18
+25,6,Streaming Service,Monthly,Review,1699,6,30,31,1699,1699,2026-09-22

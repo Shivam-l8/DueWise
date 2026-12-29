@@ -1,0 +1,109 @@
+Month,Account,Exception Reason,Exception Rows
+2026-01,Credit card,Duplicate key,3
+2026-01,Credit card,Invalid amount,1
+2026-01,Everyday checking,Duplicate key,3
+2026-01,Everyday checking,Empty description,1
+2026-01,Everyday checking,Invalid amount,1
+2026-01,Everyday checking,Unsupported currency,1
+2026-01,Savings,Duplicate key,4
+2026-01,Savings,Unmapped account,1
+2026-01,Savings,Unsupported currency,1
+2026-02,Credit card,Duplicate key,4
+2026-02,Credit card,Invalid date,1
+2026-02,Credit card,Unmapped account,1
+2026-02,Credit card,Unsupported currency,1
+2026-02,Everyday checking,Duplicate key,4
+2026-02,Everyday checking,Invalid amount,1
+2026-02,Everyday checking,Unsupported currency,1
+2026-02,Savings,Duplicate key,1
+2026-02,Savings,Unmapped account,1
+2026-03,Credit card,Duplicate key,1
+2026-03,Credit card,Invalid date,1
+2026-03,Credit card,Unmapped account,1
+2026-03,Everyday checking,Duplicate key,4
+2026-03,Everyday checking,Unsupported currency,1
+2026-03,Savings,Duplicate key,2
+2026-03,Savings,Empty description,1
+2026-03,Savings,Invalid amount,1
+2026-03,Savings,Invalid date,1
+2026-04,Credit card,Duplicate key,2
+2026-04,Credit card,Invalid date,1
+2026-04,Everyday checking,Duplicate key,1
+2026-04,Everyday checking,Empty description,1
+2026-04,Everyday checking,Invalid date,1
+2026-04,Everyday checking,Unmapped account,1
+2026-04,Savings,Duplicate key,3
+2026-04,Savings,Empty description,1
+2026-04,Savings,Invalid amount,1
+2026-05,Credit card,Duplicate key,3
+2026-05,Credit card,Empty description,1
+2026-05,Credit card,Invalid amount,1
+2026-05,Credit card,Unsupported currency,1
+2026-05,Everyday checking,Duplicate key,4
+2026-05,Everyday checking,Empty description,1
+2026-05,Everyday checking,Invalid date,1
+2026-05,Savings,Duplicate key,4
+2026-05,Savings,Invalid amount,1
+2026-06,Credit card,Duplicate key,4
+2026-06,Credit card,Invalid amount,1
+2026-06,Credit card,Unsupported currency,1
+2026-06,Everyday checking,Duplicate key,3
+2026-06,Everyday checking,Empty description,1
+2026-06,Savings,Duplicate key,1
+2026-06,Savings,Invalid date,1
+2026-06,Savings,Unmapped account,1
+2026-06,Savings,Unsupported currency,1
+2026-07,Credit card,Duplicate key,1
+2026-07,Credit card,Unsupported currency,1
+2026-07,Everyday checking,Duplicate key,4
+2026-07,Everyday checking,Invalid amount,1
+2026-07,Everyday checking,Unmapped account,1
+2026-07,Everyday checking,Unsupported currency,1
+2026-07,Savings,Duplicate key,2
+2026-07,Savings,Invalid date,1
+2026-07,Savings,Unmapped account,1
+2026-08,Credit card,Duplicate key,2
+2026-08,Credit card,Empty description,1
+2026-08,Credit card,Invalid date,1
+2026-08,Credit card,Unmapped account,1
+2026-08,Everyday checking,Duplicate key,1
+2026-08,Everyday checking,Unmapped account,1
+2026-08,Everyday checking,Unsupported currency,1
+2026-08,Savings,Duplicate key,3
+2026-08,Savings,Invalid date,1
+2026-09,Credit card,Duplicate key,3
+2026-09,Credit card,Empty description,1
+2026-09,Credit card,Invalid date,1
+2026-09,Everyday checking,Duplicate key,2
+2026-09,Everyday checking,Unmapped account,1
+2026-09,Savings,Duplicate key,4
+2026-09,Savings,Empty description,1
+2026-09,Savings,Invalid amount,1
+2026-09,Savings,Unsupported currency,1
+2026-10,Credit card,Duplicate key,4
+2026-10,Credit card,Empty description,1
+2026-10,Everyday checking,Duplicate key,3
+2026-10,Everyday checking,Empty description,1
+2026-10,Everyday checking,Invalid amount,1
+2026-10,Everyday checking,Invalid date,1
+2026-10,Savings,Duplicate key,1
+2026-10,Savings,Invalid amount,1
+2026-10,Savings,Unsupported currency,1
+2026-11,Credit card,Duplicate key,1
+2026-11,Credit card,Invalid amount,1
+2026-11,Credit card,Unmapped account,1
+2026-11,Credit card,Unsupported currency,1
+2026-11,Everyday checking,Duplicate key,4
+2026-11,Everyday checking,Empty description,1
+2026-11,Everyday checking,Invalid amount,1
+2026-11,Savings,Duplicate key,2
+2026-11,Savings,Unsupported currency,1
+2026-12,Credit card,Duplicate key,2
+2026-12,Credit card,Unmapped account,1
+2026-12,Credit card,Unsupported currency,1
+2026-12,Everyday checking,Duplicate key,1
+2026-12,Everyday checking,Invalid amount,1
+2026-12,Savings,Duplicate key,3
+2026-12,Savings,Empty description,1
+2026-12,Savings,Invalid date,1
+2026-12,Savings,Unmapped account,1

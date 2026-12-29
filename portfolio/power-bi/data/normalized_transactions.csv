@@ -1,0 +1,52 @@
+Transaction ID,Date,Description,Amount cents,Kind,Merchant Key,Category Key,Detected recurring
+1,2026-04-03,Groceries Market Branch 4,-6148,Purchase,14,2,No
+2,2026-04-05,Internet Payment,-7900,Purchase,20,9,Yes
+3,2026-04-09,Coffee Shop Visit 4,-668,Purchase,7,1,No
+4,2026-04-12,Music Subscription,-1199,Purchase,21,6,Yes
+5,2026-04-14,Book Store Order 4,-2652,Purchase,1,5,No
+6,2026-04-18,Phone Plan,-4800,Purchase,23,9,Yes
+7,2026-04-22,Streaming Service,-1699,Purchase,25,6,Yes
+8,2026-04-26,Transit Ticket 4,-2880,Purchase,26,7,No
+9,2026-05-03,Groceries Market Branch 5,-6385,Purchase,15,2,No
+10,2026-05-05,Internet Payment,-7900,Purchase,20,9,Yes
+11,2026-05-09,Coffee Shop Visit 5,-685,Purchase,8,1,No
+12,2026-05-12,Music Subscription,-1199,Purchase,21,6,Yes
+13,2026-05-14,Book Store Order 5,-2765,Purchase,2,5,No
+14,2026-05-16,Store Refund,2350,Refund,24,8,No
+15,2026-05-18,Phone Plan,-4800,Purchase,23,9,Yes
+16,2026-05-22,Streaming Service,-1699,Purchase,25,6,Yes
+17,2026-05-26,Transit Ticket 5,-2925,Purchase,27,7,No
+18,2026-06-03,Groceries Market Branch 6,-6622,Purchase,16,2,No
+19,2026-06-05,Internet Payment,-7900,Purchase,20,9,Yes
+20,2026-06-09,Coffee Shop Visit 6,-702,Purchase,9,1,No
+21,2026-06-12,Music Subscription,-1199,Purchase,21,6,Yes
+22,2026-06-14,Book Store Order 6,-2878,Purchase,3,5,No
+23,2026-06-18,Phone Plan,-4800,Purchase,23,9,Yes
+24,2026-06-22,Streaming Service,-1699,Purchase,25,6,Yes
+25,2026-06-26,Transit Ticket 6,-2970,Purchase,28,7,No
+26,2026-07-03,Groceries Market Branch 7,-6859,Purchase,17,2,No
+27,2026-07-05,Internet Payment,-7900,Purchase,20,9,Yes
+28,2026-07-09,Coffee Shop Visit 7,-719,Purchase,10,1,No
+29,2026-07-12,Music Subscription,-1199,Purchase,21,6,Yes
+30,2026-07-14,Book Store Order 7,-2991,Purchase,4,5,No
+31,2026-07-18,Phone Plan,-4800,Purchase,23,9,Yes
+32,2026-07-22,Streaming Service,-1699,Purchase,25,6,Yes
+33,2026-07-26,Transit Ticket 7,-3015,Purchase,29,7,No
+34,2026-08-03,Groceries Market Branch 8,-7096,Purchase,18,2,No
+35,2026-08-05,Internet Payment,-7900,Purchase,20,9,Yes
+36,2026-08-09,Coffee Shop Visit 8,-736,Purchase,11,1,No
+37,2026-08-12,Music Subscription,-1199,Purchase,21,6,Yes
+38,2026-08-14,Book Store Order 8,-3104,Purchase,5,5,No
+39,2026-08-18,Phone Plan,-4800,Purchase,23,9,Yes
+40,2026-08-22,Streaming Service,-1699,Purchase,25,6,Yes
+41,2026-08-26,Transit Ticket 8,-3060,Purchase,30,7,No
+42,2026-08-27,Pharmacy,-1965,Purchase,22,3,No
+43,2026-09-03,Groceries Market Branch 9,-7333,Purchase,19,2,No
+44,2026-09-05,Internet Payment,-7900,Purchase,20,9,Yes
+45,2026-09-09,Coffee Shop Visit 9,-753,Purchase,12,1,No
+46,2026-09-12,Music Subscription,-1199,Purchase,21,6,Yes
+47,2026-09-14,Book Store Order 9,-3217,Purchase,6,5,No
+48,2026-09-18,Phone Plan,-4800,Purchase,23,9,Yes
+49,2026-09-22,Streaming Service,-1699,Purchase,25,6,Yes
+50,2026-09-26,Transit Ticket 9,-3105,Purchase,31,7,No
+51,2026-09-28,Groceries Market,-3317,Purchase,13,2,No

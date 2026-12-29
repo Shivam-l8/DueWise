@@ -1,0 +1,8 @@
+Scheduled date,Event,Amount cents,Movement type,Delay eligible
+2026-12-07,Paycheque 1,155000,Income,Yes
+2026-12-09,Rent,-68000,Confirmed bill,No
+2026-12-12,Music Subscription,-1199,Confirmed bill,No
+2026-12-13,Groceries,-12500,Planned expense,No
+2026-12-21,Cloud storage,-899,Confirmed bill,No
+2026-12-21,Paycheque 2,155000,Income,No
+2026-12-26,Transport,-8800,Planned expense,No

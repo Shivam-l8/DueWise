@@ -1,0 +1,69 @@
+{
+  "name": "DueWise — Evergreen",
+  "dataColors": [
+    "#087F72",
+    "#E09A4B",
+    "#394E70",
+    "#8DAD9F",
+    "#B38EBA",
+    "#81B9D2",
+    "#D66957",
+    "#B0BEC4"
+  ],
+  "background": "#F1F3ED",
+  "foreground": "#1E312D",
+  "tableAccent": "#087F72",
+  "good": "#087F72",
+  "neutral": "#D49B4F",
+  "bad": "#C24E44",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 29,
+      "color": "#10382E"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#173B32"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#173B32"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#50665F"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E0E6E0"
+              }
+            },
+            "radius": 11
+          }
+        ]
+      }
+    }
+  }
+}

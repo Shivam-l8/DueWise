@@ -2,6 +2,35 @@
 
 DueWise is a local website for importing statements, finding recurring payments, and comparing cash-flow scenarios in CAD. It runs locally in a browser and adapts to narrow screens.
 
+## Power BI portfolio | Finance Intelligence
+
+**Interactive analytics case study** — five report pages, 15 model tables, 10 relationships and 70 authored DAX measures, connected to the DueWise capstone's own fictional sample data. The separate import-quality lab demonstrates reproducible SQL and Python data engineering.
+
+![DueWise portfolio summary: spend, scenario analysis, and synthetic import quality](portfolio/power-bi/assets/portfolio-overview.svg)
+
+### Explore the work
+
+- [Download the complete editable Power BI project (ZIP)](portfolio/DueWise_PowerBI_Portfolio.zip) — extract and open `DueWise.pbip` in current Power BI Desktop on Windows.
+- [Open the interactive HTML preview file](docs/index.html) — use GitHub's download/raw-file control, save as HTML and open in your browser (works on macOS; no credentials required).
+- [Portfolio case study and setup guide](portfolio/power-bi/README.md) · [DAX measure reference](portfolio/power-bi/DAX_Measures.md) · [SQL quality audit](portfolio/power-bi/analytics/quality_model.sql)
+
+| Analytical question | Finding |
+| --- | --- |
+| Where is the fictional demo account spending? | $1,791.38 across 50 purchase records; 52.2% is associated with detected recurring patterns. |
+| Can paycheque timing matter if ending cash is unchanged? | The seven-day delay creates five negative days; minimum falls to -$176.99, while both scenarios end at $2,826.02. |
+| Is recurring detection better than exact matching on these small labelled tests? | 77.8% pooled recall versus 33.3% for exact match; a +44.4 percentage-point lift. |
+| Can a larger statement-import audit reconcile all rows? | **Separate synthetic lab:** 1,435 rows = 1,269 accepted + 94 duplicate candidates + 72 rejected. Zero reconciliation gap. |
+
+**Technical evidence:** Power Query extraction/typing and lookups, dimensional modeling, DAX time intelligence and disconnected scenario parameters, Python integer-cent validation, SQLite CTEs and window functions (`ROW_NUMBER`, `LAG`), and batch-level data reconciliation.
+
+Run the five reproducible verification checks from the repository root:
+
+```bash
+python3 portfolio/power-bi/analytics/verify_portfolio.py
+```
+
+All five checks passed locally. They verify data, calculations, report field references, relationships and canvas layout; **native Power BI Desktop rendering and refresh require a Windows verification**. The HTML and portfolio graphic are separately authored previews, not screenshots from Power BI. All data shown is fictional or synthetically generated; the small detector evaluation is not real-world generalization evidence.
+
 ## Run locally
 
 On macOS or Linux, from this project folder:
@@ -60,3 +89,4 @@ The included labelled set has 40 fictional rows, 39 unique transactions, and six
 | DueWise | 83.3% | 83.3% | 5 | 1 | 1 |
 
 DueWise flagged two regularly spaced uniform purchases as a recurring bill and missed a utility with large swings in amount. Treat this set as a reproducible development check. The automated suite includes simultaneous PDF/CSV import, duplicate handling, bill edits and history, workspace access and deletion, delayed income, bill changes, and month-end dates.
+
